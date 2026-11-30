@@ -37,10 +37,32 @@
   let uniqueIpsEl;
   let uniqueCClassesEl;
   let conflictsDetectedEl;
+  let inputErrorEl;
 
   // State
   let auditedDomains = [];
   let isAuditing = false;
+
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showInputError(msg) {
+    if (!inputErrorEl) return;
+    if (msg) {
+      inputErrorEl.textContent = msg;
+      inputErrorEl.classList.remove('hidden');
+    } else {
+      inputErrorEl.textContent = '';
+      inputErrorEl.classList.add('hidden');
+    }
+  }
 
   function initElements() {
     domainsInput = document.getElementById('domains-input');
@@ -64,6 +86,7 @@
     uniqueIpsEl = document.getElementById('stat-unique-ips');
     uniqueCClassesEl = document.getElementById('stat-unique-cclasses');
     conflictsDetectedEl = document.getElementById('stat-conflicts-detected');
+    inputErrorEl = document.getElementById('audit-input-error');
   }
 
   function cleanDomainName(raw) {
@@ -594,7 +617,7 @@
       // Nameserver list
       const nsDisplay =
         item.nameservers.length > 0
-          ? item.nameservers.slice(0, 2).join('<br>') +
+          ? item.nameservers.slice(0, 2).map(escapeHtml).join('<br>') +
             (item.nameservers.length > 2 ? `<span class="text-xs text-slate-400"> +${item.nameservers.length - 2} more</span>` : '')
           : '<span class="text-slate-400">None</span>';
 
@@ -602,40 +625,40 @@
       const allTracking = [...item.analytics, ...item.adsense, ...item.gtm];
       const trackingDisplay =
         allTracking.length > 0
-          ? allTracking.map((t) => `<span class="font-mono text-xs text-slate-700 dark:text-slate-300 block">${t}</span>`).join('')
+          ? allTracking.map((t) => `<span class="font-mono text-xs text-slate-700 dark:text-slate-300 block">${escapeHtml(t)}</span>`).join('')
           : '<span class="text-slate-400 text-xs">None</span>';
 
       // Conflict breakdown tooltips or notes
       const conflictNotes = item.conflicts
-        .map((c) => `<div class="text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium">• ${c.detail}</div>`)
+        .map((c) => `<div class="text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium">• ${escapeHtml(c.detail)}</div>`)
         .join('');
 
       tr.innerHTML = `
         <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-slate-100">
           <div class="flex items-center gap-2">
             <span class="text-slate-400 font-mono text-xs">${index + 1}.</span>
-            <span class="font-semibold">${item.domain}</span>
+            <span class="font-semibold">${escapeHtml(item.domain)}</span>
           </div>
           ${conflictNotes}
         </td>
         <td class="py-3.5 px-4 font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300">
-          ${item.ip}
+          ${escapeHtml(item.ip)}
         </td>
         <td class="py-3.5 px-4 font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300">
-          ${item.cClass}
+          ${escapeHtml(item.cClass)}
         </td>
         <td class="py-3.5 px-4 text-xs font-mono text-slate-600 dark:text-slate-400">
           ${nsDisplay}
         </td>
         <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-300">
-          <div class="font-medium">${item.isp}</div>
-          <div class="text-slate-400 text-[11px] font-mono">${item.asn} · ${item.country}</div>
+          <div class="font-medium">${escapeHtml(item.isp)}</div>
+          <div class="text-slate-400 text-[11px] font-mono">${escapeHtml(item.asn)} · ${escapeHtml(item.country)}</div>
         </td>
         <td class="py-3.5 px-4 text-xs">
           ${trackingDisplay}
         </td>
         <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">
-          ${item.theme}
+          ${escapeHtml(item.theme)}
         </td>
         <td class="py-3.5 px-4 text-right">
           ${statusHtml}
@@ -708,14 +731,16 @@
     });
 
     if (domainsToAudit.length === 0) {
-      alert('Please enter at least one valid domain name (e.g. example.com)');
-      domainsInput.focus();
+      showInputError('Please enter at least one valid domain name (e.g. example.com).');
+      if (domainsInput) domainsInput.focus();
       return;
     }
 
     if (domainsToAudit.length > 15) {
-      alert('Maximum 15 domains can be audited in a single batch to ensure fast client-side performance.');
+      showInputError('Maximum 15 domains can be audited in a single batch; auditing the first 15 domains.');
       domainsToAudit.length = 15;
+    } else {
+      showInputError('');
     }
 
     isAuditing = true;
@@ -759,12 +784,14 @@
 
   // --- Sample Domains Loader ---
   function loadSampleDomains() {
+    showInputError('');
     domainsInput.value = SAMPLE_DOMAINS.join('\n');
     runAudit();
   }
 
   // --- Clear Form ---
   function clearAudit() {
+    showInputError('');
     domainsInput.value = '';
     auditedDomains = [];
     resultsTableBody.innerHTML = '';
@@ -774,12 +801,18 @@
   }
 
   // Init
-  document.addEventListener('DOMContentLoaded', () => {
+  function initChecker() {
     initElements();
 
     if (runAuditBtn) runAuditBtn.addEventListener('click', runAudit);
     if (loadSampleBtn) loadSampleBtn.addEventListener('click', loadSampleDomains);
     if (clearBtn) clearBtn.addEventListener('click', clearAudit);
     if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportAuditToCsv);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChecker);
+  } else {
+    initChecker();
+  }
 })();

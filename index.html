@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Priority RevBid Header Bidding Script & Preconnects -->
+  <link rel="dns-prefetch" href="//prebid.revbid.net">
+  <link rel="preconnect" href="https://prebid.revbid.net" crossorigin>
+  <link rel="dns-prefetch" href="//cpm.revbid.net">
+  <script type="text/javascript" src="//prebid.revbid.net/20373/revbid.js" async></script>
   <title>PBN Skye — PBN Footprint & Domain Neighborhood Checker</title>
   <meta name="description" content="Free technical SEO tool to audit domain network footprints, C-Class IP subnets, nameserver conflicts, and hosting isolation for private blog networks and expired domains.">
   <link rel="canonical" href="https://pbnskye.com/">
@@ -24,37 +29,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS via CDN with configured dark mode and typography -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
-              950: '#1e1b4b',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Local styles / Vite fallback -->
-  <link rel="stylesheet" href="/src/index.css">
+  <!-- Pre-compiled Lightweight Stylesheet & Pre-paint Dark Mode -->
+  <script>try{var t=localStorage.getItem('pbnskye_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/css/styles.css">
 
   <!-- Schema.org WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
@@ -106,8 +83,6 @@
     ]
   }
   </script>
-  <!-- RevBid Header Bidding Script -->
-  <script type="text/javascript" src="//prebid.revbid.net/20373/revbid.js" async></script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
 
@@ -174,9 +149,9 @@
   </header>
 
   <!-- ================= REVBID HEADER ADS (DESKTOP LEADERBOARD & MOBILE BANNER) ================= -->
-  <aside class="w-full max-w-6xl mx-auto px-4 mt-6" aria-label="Advertisement">
-    <div class="w-full rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 py-3 px-2 sm:px-3 flex flex-col items-center justify-center shadow-sm">
-      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Advertisement</span>
+  <aside data-revbid-slot class="w-full max-w-6xl mx-auto px-4 mt-4" aria-label="Advertisement">
+    <div class="w-full flex flex-col items-center justify-center">
+      <span data-revbid-label class="hidden text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1.5">Advertisement</span>
       <!-- Desktop / Tablet Big Leaderboard (468x60 up to 970x250) -->
       <div class="hidden sm:flex justify-center items-center w-full overflow-x-auto">
         <div data-placement-id="revbid-big-leaderboard" id='revbid-big-leaderboard-6421' style='min-width: 468px; min-height: 60px;text-align:center'></div>
@@ -184,6 +159,16 @@
       <!-- Mobile Banner (300x100) -->
       <div class="flex sm:hidden justify-center items-center w-full">
         <div data-placement-id="revbid-mobile" id='revbid-mobile-3848' style='min-width: 300px; min-height: 100px;text-align:center'></div>
+      </div>
+      <!-- Zero-Blank Fallback Banner (Shown only if RevBid fails/unfilled) -->
+      <div data-revbid-fallback class="hidden w-full max-w-5xl rounded-xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-2.5 shadow-sm">
+        <a href="https://kwork.com/offpageseo/24701455/i-will-rank-your-website-on-google-using-zero-footprint-pbn-backlinks?ref=13682589" target="_blank" rel="noopener sponsored" class="flex items-center justify-between gap-3 group">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="live-beacon shrink-0"></span>
+            <span class="text-xs sm:text-sm font-bold text-white group-hover:text-indigo-200 transition-colors truncate">Zero-Footprint PBN Backlinks on Unique C-Class IPs · High DA 50+</span>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap">From $10 →</span>
+        </a>
       </div>
     </div>
   </aside>
@@ -228,6 +213,7 @@
             placeholder="example1.com&#10;example2.org&#10;example3.net"
             class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
           ></textarea>
+          <p id="audit-input-error" role="alert" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 rounded-lg px-3 py-2"></p>
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -289,6 +275,8 @@
               <img
                 src="https://i.ibb.co/zTKqHYSS/pbn-links-for-sale.png"
                 alt="Zero Footprint PBN Backlinks on Kwork"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               >
             </div>
@@ -322,6 +310,8 @@
               <img
                 src="https://cdn-edge.kwork.com/images/partner/en/03.jpg"
                 alt="Kwork.com Freelance Services"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               >
             </div>
@@ -491,6 +481,8 @@
                   <img
                     src="https://i.ibb.co/zTKqHYSS/pbn-links-for-sale.png"
                     alt="Zero Footprint PBN Backlinks on Kwork"
+                    loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover group-hover/item:scale-105 transition-transform duration-300"
                   >
                 </div>
@@ -530,6 +522,8 @@
                   <img
                     src="https://cdn-edge.kwork.com/images/partner/en/03.jpg"
                     alt="Kwork.com – freelance services from $10"
+                    loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover group-hover/item:scale-105 transition-transform duration-300"
                   >
                 </div>
@@ -832,7 +826,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="/js/shared.js"></script>
-  <script src="/js/pbn-checker.js"></script>
+  <script src="/js/shared.js" defer></script>
+  <script src="/js/pbn-checker.js" defer></script>
 </body>
 </html>
