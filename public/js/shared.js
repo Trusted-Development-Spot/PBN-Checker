@@ -99,17 +99,24 @@
     });
   }
 
-  // 3. Highlight Active Navigation Link
+  // 3. Highlight Active Navigation Link (supports clean URLs like /, /seo-guides, /about-us, /contact-us)
+  function normalizeNavPath(pathStr) {
+    if (!pathStr || pathStr === '/') return 'index';
+    const clean = pathStr.split('#')[0].split('?')[0].replace(/^\/+|\/+$/g, '');
+    if (!clean || clean === 'index.html') return 'index';
+    return clean.replace(/\.html$/i, '');
+  }
+
   function highlightActiveNav() {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPath = normalizeNavPath(window.location.pathname);
     const navLinks = document.querySelectorAll('nav a[href], #mobile-menu a[href]');
 
     navLinks.forEach((link) => {
       const href = link.getAttribute('href');
-      if (!href) return;
-      const linkPath = href.split('/').pop() || 'index.html';
+      if (!href || href.startsWith('#') || href.startsWith('http')) return;
+      const linkPath = normalizeNavPath(href);
 
-      if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+      if (linkPath === currentPath) {
         link.classList.add('text-indigo-600', 'dark:text-indigo-400', 'font-semibold');
         link.classList.remove('text-slate-600', 'dark:text-slate-300');
       }
