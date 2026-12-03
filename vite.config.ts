@@ -7,6 +7,7 @@ import fs from 'fs';
 import type {Plugin} from 'vite';
 
 const CLEAN_ROUTES: Record<string, string> = {
+  '/expired-domain-checker': '/expired-domain-checker.html',
   '/seo-guides': '/seo-guides.html',
   '/about-us': '/about-us.html',
   '/contact-us': '/contact-us.html',
@@ -61,6 +62,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          expiredChecker: path.resolve(__dirname, 'expired-domain-checker.html'),
           seoGuides: path.resolve(__dirname, 'seo-guides.html'),
           aboutUs: path.resolve(__dirname, 'about-us.html'),
           contactUs: path.resolve(__dirname, 'contact-us.html'),
