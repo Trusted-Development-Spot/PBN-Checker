@@ -3,28 +3,9 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-import type {Plugin} from 'vite';
-
-const isAiStudioPreview =
-  Boolean(process.env.K_SERVICE) ||
-  (typeof process.env.APP_URL === 'string' && process.env.APP_URL.includes('.run.app'));
-
-function revbidPreviewGuard(): Plugin {
-  const revbidTag = '<script type="text/javascript" src="//prebid.revbid.net/20373/revbid.js" async></script>';
-  const guardedLoader =
-    '<script>(function(){if(/(^|\\.)pbnskye\\.com$/i.test(location.hostname)){var s=document.createElement("script");s.type="text/javascript";s.src="//prebid.revbid.net/20373/revbid.js";s.async=true;document.head.appendChild(s);}})();</script>';
-  return {
-    name: 'revbid-preview-guard',
-    transformIndexHtml(html) {
-      if (!isAiStudioPreview) return html;
-      return html.replace(revbidTag, guardedLoader);
-    },
-  };
-}
-
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), revbidPreviewGuard()],
+    plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

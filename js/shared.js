@@ -263,64 +263,6 @@
     });
   }
 
-  // 6. Lightweight RevBid Ad Slot Monitor (Reveals label on fill, prevents empty white gap if 403/unfilled)
-  function initRevBidObserver() {
-    const slots = document.querySelectorAll('[data-revbid-slot]');
-    if (!slots.length) return;
-
-    slots.forEach((slot) => {
-      const desktopAd = slot.querySelector('#revbid-big-leaderboard-6421');
-      const mobileAd = slot.querySelector('#revbid-mobile-3848');
-      const label = slot.querySelector('[data-revbid-label]');
-      const fallback = slot.querySelector('[data-revbid-fallback]');
-      const containers = [desktopAd, mobileAd].filter(Boolean);
-      if (!containers.length) return;
-
-      let filled = false;
-
-      function hasRenderedAd(el) {
-        if (!el) return false;
-        if (el.querySelector('iframe, img, ins, object, video, canvas')) return true;
-        return el.children.length > 0 && el.offsetHeight > 20;
-      }
-
-      function checkFill() {
-        const isFilled = containers.some(hasRenderedAd);
-        if (isFilled) {
-          filled = true;
-          if (label) label.classList.remove('hidden');
-          if (fallback) fallback.classList.add('hidden');
-          containers.forEach((c) => {
-            c.parentElement && c.parentElement.classList.remove('hidden-empty-ad');
-          });
-        }
-        return isFilled;
-      }
-
-      if (checkFill()) return;
-
-      if (typeof MutationObserver !== 'undefined') {
-        const observer = new MutationObserver(() => {
-          checkFill();
-        });
-
-        containers.forEach((c) => {
-          observer.observe(c, { childList: true, subtree: true, attributes: true });
-        });
-      }
-
-      // After 3.5s, if RevBid hasn't filled (e.g. pending CDN approval or adblocker), show fallback & collapse empty min-height
-      setTimeout(() => {
-        if (!filled && !checkFill()) {
-          containers.forEach((c) => {
-            c.style.minHeight = '0px';
-          });
-          if (fallback) fallback.classList.remove('hidden');
-        }
-      }, 3500);
-    });
-  }
-
   // Bind Events cleanly even if script executes after DOMContentLoaded
   function initShared() {
     initTheme();
@@ -328,7 +270,6 @@
     highlightActiveNav();
     initFaqAccordion();
     initAnimatedAds();
-    initRevBidObserver();
 
     // Attach theme toggle listeners
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
