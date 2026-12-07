@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PubPremier Header Bidding Preconnects -->
+  <link rel="dns-prefetch" href="//publisher.pubpremier.me">
+  <link rel="preconnect" href="https://publisher.pubpremier.me" crossorigin>
+  <link rel="dns-prefetch" href="//pubpremier.me">
+  <link rel="preconnect" href="https://pubpremier.me" crossorigin>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTE4ELQ5HM"></script>
   <script>
@@ -98,9 +103,21 @@
     </div>
   </header>
 
-  <!-- ================= HEADER AD SLOT (READY FOR PUBLISHER AD NETWORK) ================= -->
-  <aside class="w-full max-w-5xl mx-auto px-4 mt-4" aria-label="Advertisement">
-    <div class="w-full rounded-xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-2.5 shadow-sm">
+  <!-- ================= PUBPREMIER HEADER AD ZONE ================= -->
+  <section class="w-full max-w-7xl mx-auto px-4 mt-4 space-y-3" aria-label="Header Advertisements">
+    <div class="hidden xl:flex justify-center w-full">
+      <!-- Premium 970x250 -->
+      <div class="pp-hb" data-slot="na-970x250" data-sizes="970x250"></div>
+    </div>
+    <div class="hidden md:flex xl:hidden justify-center w-full">
+      <!-- Premium 728x90 -->
+      <div class="pp-hb" data-slot="na-728x90" data-sizes="728x90"></div>
+    </div>
+    <div class="flex md:hidden justify-center w-full">
+      <!-- Premium 320x100 -->
+      <div class="pp-hb" data-slot="na-320x100" data-sizes="320x100"></div>
+    </div>
+    <div class="max-w-5xl mx-auto w-full rounded-xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-2.5 shadow-sm">
       <a href="https://kwork.com/offpageseo/24701455/i-will-rank-your-website-on-google-using-zero-footprint-pbn-backlinks?ref=13682589" target="_blank" rel="noopener sponsored" class="flex items-center justify-between gap-3 group">
         <div class="flex items-center gap-3 min-w-0">
           <span class="live-beacon shrink-0"></span>
@@ -109,10 +126,41 @@
         <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap">From $10 →</span>
       </a>
     </div>
-  </aside>
+  </section>
 
   <!-- Main Content -->
-  <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+  <!-- ================= 3-COLUMN AD & CONTENT SHELL ================= -->
+  <div class="w-full max-w-[1660px] mx-auto px-3 sm:px-4 flex items-start justify-center gap-4 2xl:gap-6 flex-grow">
+
+    <!-- LEFT STICKY AD SIDEBAR -->
+    <aside class="hidden xl:flex flex-col items-center gap-5 shrink-0 w-[170px] 2xl:w-[260px] sticky top-20 pt-6" aria-label="Left Sidebar Advertisements">
+      <!-- Premium 160x600 -->
+      <div class="pp-hb" data-slot="na-160x600" data-sizes="160x600"></div>
+      <!-- Premium 250x250 -->
+      <div class="hidden 2xl:flex justify-center">
+        <div class="pp-hb" data-slot="na-250x250" data-sizes="250x250"></div>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 max-w-4xl px-2 sm:px-4 py-12">
+    <!-- ================= PUBPREMIER IN-BODY TOP ADS ================= -->
+    <aside class="w-full max-w-5xl mx-auto px-4 my-5 space-y-4" aria-label="In-Content Advertisements">
+      <div class="hidden md:flex lg:hidden xl:flex justify-center w-full">
+        <!-- Premium 728x90 -->
+        <div class="pp-hb" data-slot="na-728x90" data-sizes="728x90"></div>
+      </div>
+      <div class="flex md:hidden justify-center w-full">
+        <!-- Premium 320x50 -->
+        <div class="pp-hb" data-slot="na-320x50" data-sizes="320x50"></div>
+      </div>
+      <div class="flex flex-wrap items-start justify-center gap-4">
+        <!-- Premium 336x280 -->
+        <div class="pp-hb" data-slot="na-336x280" data-sizes="336x280"></div>
+        <!-- Premium 300x250 -->
+        <div class="pp-hb" data-slot="na-300x250" data-sizes="300x250"></div>
+      </div>
+    </aside>
+
     
     <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
@@ -205,11 +253,71 @@
 
     </div>
 
-  </main>
+      <!-- ================= PUBPREMIER OUTSTREAM VIDEO & RECTANGLE ADS ================= -->
+    <aside class="w-full max-w-5xl mx-auto px-4 my-6 space-y-5" aria-label="Video and Display Advertisements">
+      <div class="flex justify-center w-full">
+        <!-- Premium Video (outstream 640x360) -->
+        <div class="pp-hb w-full max-w-[640px]" data-slot="na-video" data-format="video" data-sizes="640x360"></div>
+      </div>
+      <div class="flex flex-wrap items-start justify-center gap-4">
+        <!-- Premium 336x280 -->
+        <div class="pp-hb" data-slot="na-336x280" data-sizes="336x280"></div>
+        <!-- Premium 250x250 -->
+        <div class="pp-hb" data-slot="na-250x250" data-sizes="250x250"></div>
+      </div>
+    </aside>
+
+      </main>
+
+    <!-- RIGHT STICKY AD SIDEBAR -->
+    <aside class="hidden lg:flex flex-col items-center gap-5 shrink-0 w-[300px] 2xl:w-[336px] sticky top-20 pt-6" aria-label="Right Sidebar Advertisements">
+      <!-- Premium 300x600 -->
+      <div class="pp-hb" data-slot="na-300x600" data-sizes="300x600"></div>
+      <!-- Premium 300x250 -->
+      <div class="pp-hb" data-slot="na-300x250" data-sizes="300x250"></div>
+      <!-- Premium 336x280 -->
+      <div class="hidden 2xl:flex justify-center">
+        <div class="pp-hb" data-slot="na-336x280" data-sizes="336x280"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ================= PRE-FOOTER FULL-WIDTH PUBPREMIER AD ZONE ================= -->
+  <section class="w-full max-w-7xl mx-auto px-4 my-6" aria-label="Pre-Footer Advertisement">
+    <div class="hidden xl:flex justify-center w-full">
+      <!-- Premium 970x90 -->
+      <div class="pp-hb" data-slot="na-970x90" data-sizes="970x90"></div>
+    </div>
+    <div class="hidden md:flex xl:hidden justify-center w-full">
+      <!-- Premium 728x90 -->
+      <div class="pp-hb" data-slot="na-728x90" data-sizes="728x90"></div>
+    </div>
+    <div class="flex md:hidden justify-center w-full">
+      <!-- Premium 320x100 -->
+      <div class="pp-hb" data-slot="na-320x100" data-sizes="320x100"></div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-xs mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- ================= FOOTER PUBPREMIER AD ZONE ================= -->
+      <div class="mb-8 flex justify-center w-full">
+        <div class="hidden xl:flex justify-center w-full">
+          <!-- Premium 970x90 -->
+          <div class="pp-hb" data-slot="na-970x90" data-sizes="970x90"></div>
+        </div>
+        <div class="hidden md:flex xl:hidden justify-center w-full">
+          <!-- Premium 728x90 -->
+          <div class="pp-hb" data-slot="na-728x90" data-sizes="728x90"></div>
+        </div>
+        <div class="flex md:hidden justify-center w-full">
+          <!-- Premium 320x50 -->
+          <div class="pp-hb" data-slot="na-320x50" data-sizes="320x50"></div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div class="space-y-3">
           <div class="flex items-center gap-2">
@@ -264,5 +372,17 @@
   </footer>
 
   <script src="/js/shared.js" defer></script>
+  <!-- PubPremier Header Bidding Loader (skips responsive CSS-hidden slots to preserve viewability) -->
+  <script>
+    (function () {
+      var slots = document.querySelectorAll("div.pp-hb");
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i].offsetParent === null && window.getComputedStyle(slots[i]).position !== "fixed") {
+          slots[i].setAttribute("data-pp-state", "viewport-hidden");
+        }
+      }
+    })();
+  </script>
+  <script async src="https://publisher.pubpremier.me/pp-hb.js"></script>
 </body>
 </html>
