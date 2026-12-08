@@ -8,6 +8,10 @@
   <link rel="preconnect" href="https://publisher.pubpremier.me" crossorigin>
   <link rel="dns-prefetch" href="//pubpremier.me">
   <link rel="preconnect" href="https://pubpremier.me" crossorigin>
+  <link rel="dns-prefetch" href="//securepubads.g.doubleclick.net">
+  <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossorigin>
+  <link rel="dns-prefetch" href="//tpc.googlesyndication.com">
+  <link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTE4ELQ5HM"></script>
   <script>
@@ -32,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('pbnskye_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261208">
+  <link rel="stylesheet" href="/css/styles.css?v=20261209">
 
   <script type="application/ld+json">
   {
@@ -351,15 +355,17 @@
 
     </div>
 
-    <!-- Mid-Content Ad Pair Below Form -->
+    <!-- Mid-Content Ad Pair Below Form (Set D Rectangle1 & Rectangle2) -->
     <div class="flex flex-wrap items-start justify-center gap-4 my-6">
       <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-        <div class="pp-hb" data-slot="na-336x280" data-sizes="336x280"></div>
+        <!-- Google GAM Set D: Rectangle1 (/23315717725/pbnskye.com/pbnskye.com_rectangle1) -->
+        <div id="gpt-passback1"></div>
       </div>
       <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-        <div class="pp-hb" data-slot="gp-300x250" data-sizes="300x250"></div>
+        <!-- Google GAM Set D: Rectangle2 (/23315717725/pbnskye.com/pbnskye.com_rectangle2) -->
+        <div id="gpt-passback2"></div>
       </div>
     </div>
 
@@ -388,6 +394,11 @@
 
     <!-- RIGHT STICKY AD SIDEBAR -->
     <aside class="hidden lg:flex flex-col items-center gap-5 shrink-0 w-[316px] 2xl:w-[360px] sticky top-20 pt-6" aria-label="Right Sidebar Advertisements">
+      <div class="w-full rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2 flex flex-col items-center">
+        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
+        <!-- Google GAM Set D: Halfpage (/23315717725/pbnskye.com/pbnskye.com_halfpage) -->
+        <div id="gpt-passback3"></div>
+      </div>
       <div class="w-full rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2 flex flex-col items-center">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
         <!-- Global Plus 300x600 -->
@@ -423,7 +434,12 @@
   </div>
 
   <!-- ================= PRE-FOOTER FULL-WIDTH PUBPREMIER AD ZONE ================= -->
-  <section class="w-full max-w-7xl mx-auto px-4 my-6" aria-label="Pre-Footer Advertisement">
+  <section class="w-full max-w-7xl mx-auto px-4 my-6 space-y-4" aria-label="Pre-Footer Advertisement">
+    <div class="hidden md:flex flex-col items-center w-full max-w-[1000px] mx-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 py-2.5 px-2">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
+      <!-- Google GAM Set D: Billboard (/23315717725/pbnskye.com/pbnskye.com_billboard) -->
+      <div id="gpt-passback4"></div>
+    </div>
     <div class="hidden xl:flex flex-col items-center w-full max-w-[1000px] mx-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 py-2.5 px-2">
       <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
       <!-- Global Plus 970x250 -->
@@ -523,7 +539,7 @@
     </div>
   </footer>
 
-  <script src="/js/shared.js?v=20261208" defer></script>
+  <script src="/js/shared.js?v=20261209" defer></script>
   <script>
     // Client-side Contact Form Handler with graceful fallback
     document.addEventListener('DOMContentLoaded', () => {
@@ -597,5 +613,9 @@
     })();
   </script>
   <script async src="https://publisher.pubpremier.me/pp-hb.js"></script>
+  <!-- Google GAM Set D Loader (Rectangle1, Rectangle2, Halfpage, Billboard, Anchor, Interstitial) -->
+  <!-- OutOfPage Units: /23315717725/pbnskye.com/pbnskye.com_anchor & /23315717725/pbnskye.com/pbnskye.com_interstitial -->
+  <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+  <script src="/js/gpt-ads.js?v=20261209" defer></script>
 </body>
 </html>
