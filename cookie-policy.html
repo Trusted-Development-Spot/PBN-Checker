@@ -12,6 +12,27 @@
   <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossorigin>
   <link rel="dns-prefetch" href="//tpc.googlesyndication.com">
   <link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin>
+  <!-- PubPremier Set D Telemetry & Google Publisher Tag (GPT) -->
+  <script>
+    (function(){if(window.__ppMiTrack)return;window.__ppMiTrack=1;var S="eb72a122-9cc6-472b-a733-d6562e78ea55",U="https://pubpremier.me/api/ads/mi-event",q=[],t,T0=Date.now(),I=0;
+    ["scroll","mousemove","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,function(){I=1},{passive:true,once:true})});
+    function f(){if(!q.length)return;var b=JSON.stringify({s:S,e:q.splice(0,60),q:{w:navigator.webdriver?1:0,t:Date.now()-T0,u:I,r:(document.referrer||"").split("/")[2]||""}});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,mode:"no-cors"});}catch(x){}}
+    function n(s){var p=s.getAdUnitPath().split("/").pop()||"",i=p.lastIndexOf("_");return(i>-1?p.slice(i+1):p).toLowerCase().slice(0,40);}
+    function a(s,k){q.push([n(s),k]);if(q.length>=50)f();clearTimeout(t);t=setTimeout(f,5000);}
+    window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var p=googletag.pubads();
+    p.addEventListener("slotRequested",function(e){a(e.slot,"r");});
+    p.addEventListener("slotRenderEnded",function(e){a(e.slot,e.isEmpty?"u":"i");});
+    p.addEventListener("impressionViewable",function(e){a(e.slot,"v");});
+    addEventListener("pagehide",f);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")f();});});})();
+  </script>
+  <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+  <script>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+      googletag.pubads().set("page_url", "https://pbnskye.com");
+      googletag.pubads().enableSingleRequest();
+    });
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTE4ELQ5HM"></script>
   <script>
@@ -36,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('pbnskye_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261209">
+  <link rel="stylesheet" href="/css/styles.css?v=20261210">
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
 
@@ -237,15 +258,15 @@
             <div class="pp-hb" data-slot="gp-320x50" data-sizes="320x50"></div>
           </div>
           <div class="flex flex-wrap items-start justify-center gap-4">
-            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center">
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center max-w-full overflow-x-auto">
               <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-              <!-- Google GAM Set D: Rectangle1 (/23315717725/pbnskye.com/pbnskye.com_rectangle1) -->
-              <div id="gpt-passback1"></div>
+              <!-- Google GAM Set D: Rectangle1 (200x200, 300x50, 300x100, 300x250) -->
+              <div id="gpt-passback1"><script>window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){googletag.defineSlot('/23315717725/pbnskye.com/pbnskye.com_rectangle1',[[200,200],[300,50],[300,100],[300,250]],'gpt-passback1').addService(googletag.pubads());googletag.enableServices();googletag.display('gpt-passback1');});</script></div>
             </div>
-            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center">
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2.5 flex flex-col items-center max-w-full overflow-x-auto">
               <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-              <!-- Google GAM Set D: Rectangle2 (/23315717725/pbnskye.com/pbnskye.com_rectangle2) -->
-              <div id="gpt-passback2"></div>
+              <!-- Google GAM Set D: Rectangle2 (216x54, 320x50, 320x100, 336x280) -->
+              <div id="gpt-passback2"><script>window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var m=googletag.sizeMapping().addSize([400,0],[[320,50],[320,100],[216,54],[336,280]]).addSize([0,0],[[320,100],[320,50],[216,54]]).build();googletag.defineSlot('/23315717725/pbnskye.com/pbnskye.com_rectangle2',[[320,50],[320,100],[216,54],[336,280]],'gpt-passback2').defineSizeMapping(m).addService(googletag.pubads());googletag.enableServices();googletag.display('gpt-passback2');});</script></div>
             </div>
           </div>
         </div>
@@ -332,8 +353,8 @@
     <aside class="hidden lg:flex flex-col items-center gap-5 shrink-0 w-[316px] 2xl:w-[360px] sticky top-20 pt-6" aria-label="Right Sidebar Advertisements">
       <div class="w-full rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2 flex flex-col items-center">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-        <!-- Google GAM Set D: Halfpage (/23315717725/pbnskye.com/pbnskye.com_halfpage) -->
-        <div id="gpt-passback3"></div>
+        <!-- Google GAM Set D: Halfpage (120x600, 160x600, 300x600) -->
+        <div id="gpt-passback3"><script>window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var el=document.getElementById('gpt-passback3');if(el&&el.offsetParent===null)return;googletag.defineSlot('/23315717725/pbnskye.com/pbnskye.com_halfpage',[[120,600],[300,600],[160,600]],'gpt-passback3').addService(googletag.pubads());googletag.enableServices();googletag.display('gpt-passback3');});</script></div>
       </div>
       <div class="w-full rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 p-2 flex flex-col items-center">
         <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
@@ -371,10 +392,10 @@
 
   <!-- ================= PRE-FOOTER FULL-WIDTH PUBPREMIER AD ZONE ================= -->
   <section class="w-full max-w-7xl mx-auto px-4 my-6 space-y-4" aria-label="Pre-Footer Advertisement">
-    <div class="hidden md:flex flex-col items-center w-full max-w-[1000px] mx-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 py-2.5 px-2">
+    <div class="hidden md:flex flex-col items-center w-full max-w-[1000px] mx-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 py-2.5 px-2 overflow-x-auto">
       <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
-      <!-- Google GAM Set D: Billboard (/23315717725/pbnskye.com/pbnskye.com_billboard) -->
-      <div id="gpt-passback4"></div>
+      <!-- Google GAM Set D: Billboard (728x90, 970x90, 970x250) -->
+      <div id="gpt-passback4"><script>window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var el=document.getElementById('gpt-passback4');if(el&&el.offsetParent===null)return;var m=googletag.sizeMapping().addSize([1280,0],[[728,90],[970,250],[970,90]]).addSize([768,0],[[728,90]]).addSize([0,0],[]).build();googletag.defineSlot('/23315717725/pbnskye.com/pbnskye.com_billboard',[[728,90],[970,250],[970,90]],'gpt-passback4').defineSizeMapping(m).addService(googletag.pubads());googletag.enableServices();googletag.display('gpt-passback4');});</script></div>
     </div>
     <div class="hidden xl:flex flex-col items-center w-full max-w-[1000px] mx-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 py-2.5 px-2">
       <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 select-none">Advertisement</span>
@@ -475,7 +496,7 @@
     </div>
   </footer>
 
-  <script src="/js/shared.js?v=20261209" defer></script>
+  <script src="/js/shared.js?v=20261210" defer></script>
   <!-- PubPremier Header Bidding Loader (skips responsive CSS-hidden slots to preserve viewability) -->
   <script>
     (function () {
@@ -488,9 +509,38 @@
     })();
   </script>
   <script async src="https://publisher.pubpremier.me/pp-hb.js"></script>
-  <!-- Google GAM Set D Loader (Rectangle1, Rectangle2, Halfpage, Billboard, Anchor, Interstitial) -->
-  <!-- OutOfPage Units: /23315717725/pbnskye.com/pbnskye.com_anchor & /23315717725/pbnskye.com/pbnskye.com_interstitial -->
-  <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
-  <script src="/js/gpt-ads.js?v=20261209" defer></script>
+  <!-- Google GAM Set D: Anchor (bottom of page) -->
+  <script>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+      if (!googletag.enums || !googletag.enums.OutOfPageFormat) return;
+      var anchorSlot = googletag.defineOutOfPageSlot(
+        "/23315717725/pbnskye.com/pbnskye.com_anchor",
+        googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+      );
+      if (anchorSlot) {
+        anchorSlot.addService(googletag.pubads());
+        googletag.enableServices();
+        googletag.display(anchorSlot);
+      }
+    });
+  </script>
+  <!-- Google GAM Set D: Interstitial (full-screen interstitial) -->
+  <script>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+      if (!googletag.enums || !googletag.enums.OutOfPageFormat) return;
+      var interstitialSlot = googletag.defineOutOfPageSlot(
+        "/23315717725/pbnskye.com/pbnskye.com_interstitial",
+        googletag.enums.OutOfPageFormat.INTERSTITIAL
+      );
+      if (interstitialSlot) {
+        interstitialSlot.addService(googletag.pubads());
+        googletag.pubads().set("page_url", "https://pbnskye.com");
+        googletag.enableServices();
+        googletag.display(interstitialSlot);
+      }
+    });
+  </script>
 </body>
 </html>
